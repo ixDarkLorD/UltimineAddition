@@ -27,10 +27,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-/**
- * Places an item's tooltip image at the "ultimine_addition.tooltip_image" placeholder line
- * instead of vanilla's fixed position (second line).
- */
 @SuppressWarnings({"OptionalUsedAsFieldOrParameterType", "unused"})
 @Mixin(value = GuiGraphicsExtractor.class)
 abstract class GuiGraphicsMixin {
@@ -55,7 +51,6 @@ abstract class GuiGraphicsMixin {
         ci.cancel();
     }
 
-    // Tags the item with the alpha and tint set by ItemAlpha.draw (see GuiRendererMixin).
     @ModifyArg(method = "item(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;III)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/state/gui/GuiRenderState;addItem(Lnet/minecraft/client/renderer/state/gui/GuiItemRenderState;)V"))
     private GuiItemRenderState UA$tagItemAlpha(GuiItemRenderState state) {

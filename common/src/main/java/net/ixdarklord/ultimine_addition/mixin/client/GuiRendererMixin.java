@@ -15,9 +15,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// Tints the item atlas blit by the item's alpha; the pipeline is premultiplied, so every channel is scaled.
-// Also keeps a scaled item (e.g. in the zoomed card viewer) from showing a sliver of its atlas neighbour: its atlas
-// rectangle is pulled in by half a texel, so nearest sampling at its edges stays inside its own cell.
 @Mixin(GuiRenderer.class)
 public abstract class GuiRendererMixin {
     @Unique
@@ -69,7 +66,6 @@ public abstract class GuiRendererMixin {
         float alpha = this.ua$itemAlpha;
         int tint = this.ua$itemTint;
         if (alpha >= 1.0F && tint == ItemAlpha.NO_TINT) return color;
-        // The item atlas is premultiplied: the colour carries the alpha in every channel, times the tint.
         return ARGB.colorFromFloat(alpha, alpha * ARGB.red(tint) / 255.0F, alpha * ARGB.green(tint) / 255.0F, alpha * ARGB.blue(tint) / 255.0F);
     }
 }
