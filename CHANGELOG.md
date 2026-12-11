@@ -2,6 +2,10 @@
 This file is for listing all the changes to this project
 <hr>
 
+## v8.1.1 Release | Dec 11, 2026
+### 🐛 Bug Fixes & Improvements
+- Works with **FTB Ultimine 2101.1.16**, and needs it (with FTB Library 2101.1.39): the game no longer crashes on startup with it ("@Shadow field tempBlockDropsList was not located"). Undo, the merged drops, the perks and the statistics follow FTB Ultimine's reworked block breaking, and undo now follows each drop as FTB Ultimine collects it.
+
 ## v8.1.0 Release | Nov 16, 2026
 ### ✨ New Features
 - `/ultimine_addition config` (or `/ua config`) still opens the mod's config screens, and now `/ua config client` or `/ua config server` opens just one of them. `/ua clientconfig` and `/ua serverconfig` still work as before.

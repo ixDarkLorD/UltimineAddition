@@ -39,6 +39,13 @@ allprojects {
                 includeGroup "dev.ftb.mods"
             }
         }
+        // Amecs, which FTB Library 2101.1.39+ (Fabric) depends on for its optional key-modifier integration.
+        maven {
+            url "https://maven.siphalor.de"
+            content {
+                includeGroupByRegex "de\\.siphalor.*"
+            }
+        }
     }
 }
 
