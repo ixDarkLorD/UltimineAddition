@@ -22,10 +22,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-/**
- * Places an item's tooltip image at the "ultimine_addition.tooltip_image" placeholder line
- * instead of vanilla's fixed position (second line).
- */
 @SuppressWarnings({"OptionalUsedAsFieldOrParameterType", "unused"})
 @Mixin(value = GuiGraphics.class)
 abstract class GuiGraphicsMixin {
